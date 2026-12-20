@@ -8,8 +8,16 @@ const getCode = (img = '') => (img.match(/\/(\d{8,})\//) || [])[1] || '';
 const toNumber = (p) => parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0;
 const money = (n) => `$${n.toFixed(2)}`;
 
-const CartDrawer = ({ open, onClose, justAdded = false, onCheckout, onViewBag }) => {
+const CartDrawer = ({
+  open,
+  onClose,
+  justAdded = false,
+  onJustAddedReset,
+  onCheckout,
+  onViewBag,
+}) => {
   const [items, setItems] = useState([]);
+  const [showAddedBanner, setShowAddedBanner] = useState(false);
 
   // keep in sync with localStorage
   useEffect(() => {
@@ -22,6 +30,19 @@ const CartDrawer = ({ open, onClose, justAdded = false, onCheckout, onViewBag })
       window.removeEventListener('storage', sync);
     };
   }, []);
+
+  // show green banner when justAdded is true, auto-hide after 3s
+  useEffect(() => {
+    if (!justAdded) return;
+    setShowAddedBanner(true);
+    const t = setTimeout(() => {
+      setShowAddedBanner(false);
+      if (typeof onJustAddedReset === 'function') {
+        onJustAddedReset();
+      }
+    }, 3000);
+    return () => clearTimeout(t);
+  }, [justAdded, onJustAddedReset]);
 
   // lock page scroll while open
   useEffect(() => {
@@ -72,7 +93,7 @@ const CartDrawer = ({ open, onClose, justAdded = false, onCheckout, onViewBag })
           </button>
 
           {/* green banner (only right after "Add to bag") */}
-          {justAdded && items.length > 0 && (
+          {showAddedBanner && items.length > 0 && (
             <div className="mt-6 flex items-center gap-3 bg-[#e6f5ec] text-[#0a7d3c] rounded-md px-4 py-3">
               <CheckCircle2 className="w-6 h-6 fill-[#1a9e55] text-white" />
               <span className="text-[15px]">The item has been added</span>

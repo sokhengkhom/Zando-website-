@@ -241,7 +241,6 @@ const StyleEverydayDetailView = ({ product, onBack }) => {
   return (
     <div className="w-full bg-white font-khmer min-h-screen flex flex-col">
       <div className="flex-grow flex flex-col lg:flex-row">
-        {/* LEFT: GALLERY */}
         <div className="w-full lg:w-[58%] flex bg-white">
           <div className="hidden sm:flex flex-col gap-2.5 w-20 md:w-24 flex-shrink-0 pt-3 pl-2 md:pl-3">
             {imagesList.map((img, idx) => (
@@ -326,16 +325,15 @@ const StyleEverydayDetailView = ({ product, onBack }) => {
           </div>
         </div>
 
-        {/* RIGHT: INFO */}
         <div className="w-full lg:w-[42%] flex flex-col p-6 md:px-8 md:py-5 bg-white">
           <div className="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-1.5">
             <button type="button" onClick={onBack} className="hover:text-black">
               Home
             </button>
             <span>&gt;</span>
-            <a href="#" className="hover:text-black">MEN</a>
+            <a href="/men" className="hover:text-black">MEN</a>
             <span>&gt;</span>
-            <a href="#" className="hover:text-black">Style Everyday</a>
+            <a href="/styleEveryday" className="hover:text-black">Style Everyday</a>
             <span>&gt;</span>
             <span className="text-gray-400 uppercase">{product.name}</span>
           </div>
@@ -527,13 +525,11 @@ const StyleEveryday = ({ onProductClick, data: propData }) => {
   }, [propData]);
 
   if (id) {
-    // 1. Prefer exact product from router state
     let product =
       stateProduct && String(stateProduct.id) === String(id)
         ? stateProduct
         : null;
 
-    // 2. Fallback: look up in StyleEveryday list
     if (!product) {
       product = products.find((p) => String(p.id) === String(id));
     }

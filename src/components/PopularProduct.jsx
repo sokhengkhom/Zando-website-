@@ -271,7 +271,6 @@ const ProductDetailView = ({ product, onBack }) => {
   const nextImageIndex =
     imagesList.length > 1 ? (mainImage + 1) % imagesList.length : mainImage;
 
-  // Reset when product changes
   useEffect(() => {
     setMainImage(0);
     setSelectedSize('');
@@ -280,19 +279,17 @@ const ProductDetailView = ({ product, onBack }) => {
     setImgAnimKey(0);
   }, [product?.id]);
 
-  // Listen for add-to-cart: advance image + trigger right-to-left slide
-      useEffect(() => {
-      const onAdded = () => {
-        if (imagesList.length > 1) {
-          setMainImage((prev) => (prev + 1) % imagesList.length);
-        }
-        setImgAnimKey((k) => k + 1);
-      };
-      window.addEventListener('cart-item-added', onAdded);
-      return () => window.removeEventListener('cart-item-added', onAdded);
-    }, [imagesList.length]);
+  useEffect(() => {
+    const onAdded = () => {
+      if (imagesList.length > 1) {
+        setMainImage((prev) => (prev + 1) % imagesList.length);
+      }
+      setImgAnimKey((k) => k + 1);
+    };
+    window.addEventListener('cart-item-added', onAdded);
+    return () => window.removeEventListener('cart-item-added', onAdded);
+  }, [imagesList.length]);
 
-  /* ---------------- Add to bag ---------------- */
   const handleAddToBag = () => {
     const sizes = product?.sizes || [];
     if (sizes.length > 0 && !selectedSize) {
@@ -315,7 +312,6 @@ const ProductDetailView = ({ product, onBack }) => {
 
   return (
     <div className="w-full bg-white font-khmer min-h-screen flex flex-col relative">
-      {/* Toast sliding in from right */}
       {added && (
         <div key={`toast-${imgAnimKey}`} className="fixed top-24 right-4 z-[100000] bg-black text-white text-sm font-bold px-4 py-3 shadow-lg animate-slide-in">
           បានដាក់ក្នុងកាត ✓
@@ -323,7 +319,6 @@ const ProductDetailView = ({ product, onBack }) => {
       )}
 
       <div className="flex-grow flex flex-col lg:flex-row">
-        {/* LEFT - Gallery */}
         <div className="w-full lg:w-[58%] flex bg-white">
           <div className="hidden sm:flex flex-col gap-2.5 w-20 md:w-24 flex-shrink-0 pt-3 pl-2 md:pl-3">
             {imagesList.map((img, idx) => (
@@ -355,7 +350,6 @@ const ProductDetailView = ({ product, onBack }) => {
                 imagesList.length > 1 ? 'grid-cols-1 sm:grid-cols-12' : 'grid-cols-1'
               }`}
             >
-              {/* Main image slides right -> left */}
               <div
                 key={`main-img-${mainImage}-${imgAnimKey}`}
                 onClick={() => setIsImageOpen(true)}
@@ -423,18 +417,17 @@ const ProductDetailView = ({ product, onBack }) => {
           </div>
         </div>
 
-        {/* RIGHT - Info */}
         <div className="w-full lg:w-[42%] flex flex-col p-6 md:px-8 md:py-5 bg-white">
           <div className="text-xs text-gray-500 mb-4 flex flex-wrap items-center gap-1.5">
             <button type="button" onClick={onBack} className="hover:text-black">
               Home
             </button>
             <span>&gt;</span>
-            <a href="#" className="hover:text-black">MEN</a>
+            <a href="/men" className="hover:text-black">MEN</a>
             <span>&gt;</span>
-            <a href="#" className="hover:text-black">Clothing</a>
+            <a href="/men/clothing" className="hover:text-black">Clothing</a>
             <span>&gt;</span>
-            <a href="#" className="hover:text-black">T-Shirts</a>
+            <a href="/men/clothing/t-shirts" className="hover:text-black">T-Shirts</a>
             <span>&gt;</span>
             <span className="text-gray-400 uppercase">{product.name}</span>
           </div>
@@ -618,7 +611,6 @@ const ProductDetailView = ({ product, onBack }) => {
         <Footer />
       </div>
 
-      {/* Lightbox */}
       {isImageOpen && (
         <div
           className="fixed inset-0 z-[99999] bg-white flex items-center justify-center"
@@ -674,7 +666,6 @@ const ProductDetailView = ({ product, onBack }) => {
   );
 };
 
-/* ---------------- Main Export ---------------- */
 const PopularProduct = ({ products = [], onProductClick, onBack }) => {
   const { id } = useParams();
   const navigate = useNavigate();

@@ -5,7 +5,6 @@ import { Search, User, Bell, ShoppingBag, ChevronDown, X } from 'lucide-react';
 
 /* ------------------------------------------------------------------ */
 /*  Dropdown menu data (image + text).                                 */
-/*  Replace the image URLs with your real category thumbnails.         */
 /* ------------------------------------------------------------------ */
 const CDN = 'https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products';
 const IMG = {
@@ -35,7 +34,6 @@ const BRANDS = [
   'VOROTEY BY TEMPLE EST.2002', 'ZANDO',
 ];
 
-// Items are listed row by row (left, right, left, right ...) like the site
 const NEW_ITEMS = [
   { text: 'មើលទាំងអស់', image: IMG.g },
   { text: 'សម្រស់', image: IMG.skin },
@@ -93,9 +91,6 @@ const COLLECTION_ITEMS = [
   { text: 'Buddy Club', image: IMG.e },
 ];
 
-/*  type "text"  -> plain text list (Shop By Brand)
-    type "image" -> round image + text
-    type "mega"  -> several of the menus above side by side (Sale)       */
 const SUB_MENUS = [
   { key: 'brand', label: 'Shop By Brand', type: 'text', items: BRANDS.map((text) => ({ text })) },
   { key: 'new', label: 'ទំនិញចូលថ្មី', type: 'image', items: NEW_ITEMS },
@@ -112,15 +107,12 @@ const SUB_MENUS = [
   },
 ];
 
-/* One row in a dropdown */
+/* One row in a dropdown — FIXED: <button> instead of <a href="#"> */
 const MenuItem = ({ item, type, red, truncate, onClick }) => (
-  <a
-    href="#"
-    onClick={(e) => {
-      e.preventDefault();
-      onClick();
-    }}
-    className="group flex items-center gap-3 py-1 min-w-0"
+  <button
+    type="button"
+    onClick={onClick}
+    className="group flex items-center gap-3 py-1 min-w-0 text-left w-full"
   >
     {type === 'image' && (
       <span className="w-11 h-11 rounded-full overflow-hidden bg-gray-100 flex-shrink-0 border border-gray-100">
@@ -139,7 +131,7 @@ const MenuItem = ({ item, type, red, truncate, onClick }) => (
     >
       {item.text}
     </span>
-  </a>
+  </button>
 );
 
 /* ------------------------------------------------------------------ */
@@ -151,7 +143,6 @@ const SECTION_ROUTE = {
   newBrand: 'newBrand',
 };
 
-// Turn every product section of Products.json into one flat, searchable list
 const buildIndex = (data) => {
   if (!data) return [];
   const sections = ['PopularProduct', 'styleEveryday', 'collection', 'newBrand'];
@@ -164,7 +155,6 @@ const buildIndex = (data) => {
       if (seen.has(key)) return;
       seen.add(key);
 
-      // Only plain-text colour names are searchable (skip Tailwind "bg-..." classes)
       const colorNames = (p.colors || []).filter((c) => !String(c).includes('bg-'));
       const haystack = [p.brand, p.name, p.description, ...colorNames, ...(p.sizes || [])]
         .filter(Boolean)
@@ -222,24 +212,28 @@ const Header = ({ onNavigateHome, data }) => {
   const [justAdded, setJustAdded] = useState(false);
 
   useEffect(() => {
-  const onAdded = () => {
-    setJustAdded(true);
-    setCartOpen(true);
-  };
-  window.addEventListener('cart-item-added', onAdded);
-  return () => window.removeEventListener('cart-item-added', onAdded);
-}, []);
+    const onAdded = () => {
+      setJustAdded(true);
+      setCartOpen(true);
+    };
+    window.addEventListener('cart-item-added', onAdded);
+    return () => window.removeEventListener('cart-item-added', onAdded);
+  }, []);
 
-    useEffect(() => {
-      const onKey = (e) => e.key === 'Escape' && setCartOpen(false);
-      document.addEventListener('keydown', onKey);
-      return () => document.removeEventListener('keydown', onKey);
-    }, []);
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setCartOpen(false);
+        setJustAdded(false);
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, []);
 
   const headerRef = useRef(null);
   const searchInputRef = useRef(null);
 
-  /* ----- live cart badge (reads zando_cart from localStorage) ----- */
   useEffect(() => {
     const updateCart = () => {
       try {
@@ -259,7 +253,6 @@ const Header = ({ onNavigateHome, data }) => {
     };
   }, []);
 
-  /* ----- data: use the prop if given, otherwise load Products.json ----- */
   useEffect(() => {
     if (data) return;
     fetch('/Products.json')
@@ -270,7 +263,6 @@ const Header = ({ onNavigateHome, data }) => {
 
   const index = useMemo(() => buildIndex(data || fetched), [data, fetched]);
 
-  /* ----- hide sub nav on scroll ----- */
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
@@ -286,7 +278,6 @@ const Header = ({ onNavigateHome, data }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
-  /* ----- close dropdown on outside click / Escape ----- */
   useEffect(() => {
     const onDown = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) setActiveMenu(null);
@@ -305,7 +296,6 @@ const Header = ({ onNavigateHome, data }) => {
     };
   }, []);
 
-  /* ----- lock page scroll + focus input while search is open ----- */
   useEffect(() => {
     if (!searchOpen) return;
     const prev = document.body.style.overflow;
@@ -334,7 +324,6 @@ const Header = ({ onNavigateHome, data }) => {
     else navigate('/');
   };
 
-  /* ----- search results ----- */
   const terms = useMemo(
     () => query.trim().toLowerCase().split(/\s+/).filter(Boolean),
     [query]
@@ -345,7 +334,6 @@ const Header = ({ onNavigateHome, data }) => {
     return index.filter((item) => terms.every((t) => item.haystack.includes(t)));
   }, [terms, index]);
 
-  // Unique product names for the text suggestions on the left
   const suggestions = useMemo(() => {
     const seen = new Set();
     const list = [];
@@ -358,7 +346,6 @@ const Header = ({ onNavigateHome, data }) => {
     return list.slice(0, 8);
   }, [results]);
 
-  // Brands shown before the user types anything
   const brandChips = useMemo(
     () => [...new Set(index.map((i) => i.brand).filter(Boolean))].slice(0, 8),
     [index]
@@ -367,7 +354,7 @@ const Header = ({ onNavigateHome, data }) => {
   const handleResultClick = (item) => {
     const base = SECTION_ROUTE[item.section];
     closeSearch();
-    if (!base) return; // collection / newBrand have no detail page yet
+    if (!base) return;
     navigate(`/${base}/${item.id}`, { state: { product: item, source: item.section } });
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
@@ -391,13 +378,13 @@ const Header = ({ onNavigateHome, data }) => {
       {/* 2. Main Nav */}
       <div className="bg-white border-b border-gray-100 w-full">
         <div className="w-full px-6 md:px-10 h-20 flex items-center justify-between gap-4">
-          {/* Left: Categories */}
+          {/* Left: Categories — FIXED: <button> instead of <a href="#"> */}
           <nav className="hidden lg:flex items-center gap-8 text-[15px] font-bold tracking-wide text-black">
-            <a href="#" onClick={(e) => e.preventDefault()} className="border-b-2 border-black pb-0.5">បុរស</a>
-            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-gray-600 transition-colors">នារី</a>
-            <a href="#" onClick={(e) => e.preventDefault()} className="text-pink-500 hover:text-pink-600 transition-colors">BEAUTY</a>
-            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-gray-600 transition-colors">កុមារ</a>
-            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-gray-600 transition-colors">LIFESTYLE</a>
+            <button type="button" className="border-b-2 border-black pb-0.5">បុរស</button>
+            <button type="button" className="hover:text-gray-600 transition-colors">នារី</button>
+            <button type="button" className="text-pink-500 hover:text-pink-600 transition-colors">BEAUTY</button>
+            <button type="button" className="hover:text-gray-600 transition-colors">កុមារ</button>
+            <button type="button" className="hover:text-gray-600 transition-colors">LIFESTYLE</button>
           </nav>
 
           {/* Center: Logo */}
@@ -417,7 +404,6 @@ const Header = ({ onNavigateHome, data }) => {
               <img src="https://flagcdn.com/w40/kh.png" alt="Cambodia" className="w-full h-full object-cover" />
             </div>
 
-            {/* Search box (opens the full-screen search) */}
             <div className="hidden md:flex items-center relative">
               <Search className="absolute left-3 w-4 h-4 text-gray-400 pointer-events-none" />
               <input
@@ -441,25 +427,24 @@ const Header = ({ onNavigateHome, data }) => {
             <button type="button" className="p-1 hover:text-gray-600"><User className="w-6 h-6 text-black stroke-[1.5]" /></button>
             <button type="button" className="p-1 hover:text-gray-600 hidden sm:block"><Bell className="w-6 h-6 text-black stroke-[1.5]" /></button>
 
-            {/* Cart button with live badge */}
-           <button
-          type="button"
-          aria-label="Cart"
-          onClick={() => setCartOpen(true)}
-          className="p-1 hover:text-gray-600 relative"
-        >
-          <ShoppingBag className="w-6 h-6 text-black stroke-[1.5]" />
-          {cartCount > 0 && (
-            <span className="absolute -top-0.5 -right-0.5 bg-red-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none">
-              {cartCount > 99 ? '99+' : cartCount}
-            </span>
-          )}
-        </button>
+            <button
+              type="button"
+              aria-label="Cart"
+              onClick={() => setCartOpen(true)}
+              className="p-1 hover:text-gray-600 relative"
+            >
+              <ShoppingBag className="w-6 h-6 text-black stroke-[1.5]" />
+              {cartCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 bg-red-600 text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center leading-none">
+                  {cartCount > 99 ? '99+' : cartCount}
+                </span>
+              )}
+            </button>
           </div>
         </div>
       </div>
 
-      {/* 3. Sub Nav (hides on scroll) */}
+      {/* 3. Sub Nav */}
       <div
         className={`bg-white border-b border-gray-200 overflow-hidden transition-all duration-300 ease-in-out w-full ${
           hideSubNav ? 'h-0 opacity-0 border-transparent' : 'h-12 opacity-100'
@@ -491,7 +476,6 @@ const Header = ({ onNavigateHome, data }) => {
       {/* 4. Dropdown panel */}
       {activeData && !hideSubNav && (
         <>
-          {/* dim background, click to close */}
           <div
             className="absolute top-full left-0 right-0 h-screen bg-black/30"
             onClick={() => setActiveMenu(null)}
@@ -499,7 +483,6 @@ const Header = ({ onNavigateHome, data }) => {
           <div className="absolute top-full left-0 right-0 bg-white border-t border-gray-200 shadow-lg max-h-[calc(100vh-170px)] overflow-y-auto">
             <div className="w-full px-6 md:px-10 py-6">
               {activeData.type === 'mega' ? (
-                /* Sale: every menu side by side, in red */
                 <div
                   className="grid gap-x-10 gap-y-8 overflow-x-auto no-scrollbar"
                   style={{ gridTemplateColumns: `repeat(${activeData.sections.length}, minmax(320px, 1fr))` }}
@@ -553,14 +536,13 @@ const Header = ({ onNavigateHome, data }) => {
         </>
       )}
 
-      {/* 5. Full-screen search (slides down from the top) */}
+      {/* 5. Full-screen search */}
       <div
         aria-hidden={!searchOpen}
         className={`fixed inset-0 z-[100] bg-white flex flex-col transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           searchOpen ? 'translate-y-0' : '-translate-y-full pointer-events-none'
         }`}
       >
-        {/* top bar */}
         <div className="border-b border-gray-200">
           <div className="max-w-[1440px] mx-auto px-4 md:px-8 h-20 flex items-center gap-4">
             <Search className="w-5 h-5 text-gray-500 flex-shrink-0" />
@@ -595,10 +577,8 @@ const Header = ({ onNavigateHome, data }) => {
           </div>
         </div>
 
-        {/* body */}
         <div className="flex-1 overflow-y-auto">
           <div className="max-w-[1440px] mx-auto px-4 md:px-8 py-8">
-            {/* nothing typed yet */}
             {!terms.length && (
               <div>
                 <p className="text-sm font-bold text-black mb-4">ម៉ាកពេញនិយម</p>
@@ -617,7 +597,6 @@ const Header = ({ onNavigateHome, data }) => {
               </div>
             )}
 
-            {/* typed, but nothing matches */}
             {terms.length > 0 && results.length === 0 && (
               <div className="py-16 text-center">
                 <p className="text-lg font-bold text-black mb-2">រកមិនឃើញលទ្ធផលសម្រាប់ "{query}"</p>
@@ -625,10 +604,8 @@ const Header = ({ onNavigateHome, data }) => {
               </div>
             )}
 
-            {/* matches */}
             {results.length > 0 && (
               <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-                {/* text suggestions */}
                 <div className="w-full lg:w-72 flex-shrink-0">
                   <p className="text-sm font-bold text-black mb-3">ការស្នើសុំ</p>
                   <ul className="space-y-1">
@@ -646,7 +623,6 @@ const Header = ({ onNavigateHome, data }) => {
                   </ul>
                 </div>
 
-                {/* product results */}
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-gray-500 mb-4">
                     រកឃើញ <span className="font-bold text-black">{results.length}</span> ផលិតផល
@@ -695,14 +671,28 @@ const Header = ({ onNavigateHome, data }) => {
           </div>
         </div>
       </div>
+
+      {/* CartDrawer — FIXED: justAdded passed and reset on close/checkout */}
       <CartDrawer
-      open={cartOpen}
-      onClose={() => setCartOpen(false)}
-      onCheckout={() => {
-        setCartOpen(false);
-        navigate('/checkout');
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-      }}
+        open={cartOpen}
+        onClose={() => {
+          setCartOpen(false);
+          setJustAdded(false);
+        }}
+        justAdded={justAdded}
+        onJustAddedReset={() => setJustAdded(false)}
+        onCheckout={() => {
+          setCartOpen(false);
+          setJustAdded(false);
+          navigate('/checkout');
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }}
+        onViewBag={() => {
+          setCartOpen(false);
+          setJustAdded(false);
+          navigate('/checkout');
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }}
       />
     </header>
   );
