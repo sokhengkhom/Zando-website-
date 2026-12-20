@@ -1,0 +1,852 @@
+{
+  "PopularProduct": [
+    {
+      "id": "popular-1",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតដៃវែងកម្ពស់",
+      "price": "$12.59",
+      "originalPrice": "$16.59",
+      "discount": "-18.08%",
+      "isNew": false,
+      "colors": ["Black", "White"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/A7R03521.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(1).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(2).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(3).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(5).png"
+      ],
+      "description": "Model is 175 cm tall / 65 kg weight and is wearing size M."
+    },
+    {
+      "id": "popular-2",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតបុរសដៃខ្លី",
+      "price": "$8.47",
+      "originalPrice": "$10.59",
+      "discount": "-20%",
+      "isNew": false,
+      "colors": ["Beige", "Black"],
+      "sizes": ["S", "M", "L"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7210.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7210.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7201.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7198.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7195.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7206.jpg"
+      ],
+      "description": "Short sleeve casual t-shirt."
+    },
+    {
+      "id": "popular-3",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតបុរសដៃវែង",
+      "price": "$8.95",
+      "originalPrice": "$11.95",
+      "discount": "-25.1%",
+      "isNew": false,
+      "colors": ["Black", "White"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(4).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1292.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1273.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1272.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1271.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1279.jpg"
+      ],
+      "description": "Long sleeve everyday shirt."
+    },
+    {
+      "id": "popular-4",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវប៉ូលីសដៃខ្លី បៃត",
+      "price": "$10.95",
+      "originalPrice": "$12.95",
+      "discount": "-15.44%",
+      "isNew": false,
+      "colors": ["White", "Black"],
+      "sizes": ["M", "L"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9860.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9860.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9848.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9847.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9846.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9854.jpg"
+      ],
+      "description": "Polo shirt with short sleeves."
+    },
+    {
+      "id": "popular-5",
+      "brand": "TEN11",
+      "name": "អារងាដៃវែង",
+      "price": "$17.47",
+      "originalPrice": "$24.95",
+      "discount": "-30%",
+      "isNew": false,
+      "colors": [],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9228.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9228.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9223.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9217.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9216.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9220.jpg"
+      ],
+      "description": "Washed charcoal grey heavyweight collared pullover from TEN11."
+    },
+    {
+      "id": "popular-6",
+      "brand": "TEN11",
+      "name": "ខោសាច់ក្រណាត់ជើងវែង",
+      "price": "$12.35",
+      "originalPrice": "$20.59",
+      "discount": "-40%",
+      "isNew": false,
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9087.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9087.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9093.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9107.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9110.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9109.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9108.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226021655/STU_9104.jpg"
+      ],
+      "description": "Wide-leg black cotton sweatpants with graphic print from TEN11."
+    },
+    {
+      "id": "popular-7",
+      "brand": "TEN11",
+      "name": "អាវក្រៅដៃវែងមានមួក",
+      "price": "$24.95",
+      "originalPrice": null,
+      "discount": null,
+      "isNew": false,
+      "colors": ["Navy", "Black"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226061976/STU_9510.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226061976/STU_9510.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226061976/STU_9513.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226061976/STU_9520.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226061976/STU_9521.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226061976/STU_9515.jpg"
+      ],
+      "description": "Oversized zip-up hoodie with front pockets from TEN11."
+    },
+    {
+      "id": "popular-8",
+      "brand": "TEN11",
+      "name": "ខោសាច់ក្រណាត់ជើងធំម៉ូដផ្នត់",
+      "price": "$16.77",
+      "originalPrice": "$23.95",
+      "discount": "-30%",
+      "isNew": false,
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/21226072110/STU_7419.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/21226072110/STU_7419.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/21226072110/STU_7422.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/21226072110/STU_7429.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/21226072110/STU_7427.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/21226072110/STU_7425.jpg"
+      ],
+      "description": "Wide-leg pleated trousers from TEN11."
+    }
+  ],
+  "styleEveryday": [
+    {
+      "id": "style-1",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតដៃវែង",
+      "price": "$13.59",
+      "originalPrice": "$16.59",
+      "discount": "-18.08%",
+      "isNew": false,
+      "colors": ["bg-black", "bg-white border border-gray-300"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225111487/STU_7901.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225111487/STU_7901.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225111487/STU_7890.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225111487/STU_7889.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225111487/STU_7887.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225111487/STU_7897.jpg"
+      ],
+      "description": "Stylish everyday wear from ZANDO ESSENTIAL."
+    },
+    {
+      "id": "style-2",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតបុរសដៃខ្លី",
+      "price": "$8.47",
+      "originalPrice": "$10.59",
+      "discount": "-20%",
+      "isNew": false,
+      "colors": ["bg-[#e3c7b3]", "bg-black", "bg-gray-500"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226051995/STU_4983.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226051995/STU_4983.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226051995/STU_4972.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226051995/STU_4966.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226051995/STU_4965.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226051995/STU_4976.jpg"
+      ],
+      "description": "Soft cotton short sleeve t-shirt."
+    },
+    {
+      "id": "style-3",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតបុរសដៃវែង",
+      "price": "$8.95",
+      "originalPrice": "$11.95",
+      "discount": "-25.1%",
+      "isNew": false,
+      "colors": ["bg-black", "bg-white border border-gray-300"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/21226061965/STU_1289.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/21226061965/STU_1289.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/21226061965/STU_1286.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/21226061965/STU_1280.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/21226061965/STU_1279.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/21226061965/STU_1285.jpg"
+      ],
+      "description": "Long sleeve everyday shirt."
+    },
+    {
+      "id": "style-4",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវប៉ូលីសដៃខ្លី បៃត",
+      "price": "$10.95",
+      "originalPrice": "$12.95",
+      "discount": "-15.44%",
+      "isNew": false,
+      "colors": ["bg-white border border-gray-300", "bg-black"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225041273/PTAK4596.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225041273/PTAK4596.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225041273/PTAK4587.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225041273/PTAK4586.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225041273/PTAK4585.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-03/21225041273/PTAK4590.jpg"
+      ],
+      "description": "Polo shirt with short sleeves."
+    },
+    {
+      "id": "style-5",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតដៃខ្លីពណ៌ខ្មៅ",
+      "price": "$6.95",
+      "originalPrice": "$8.59",
+      "discount": "-19.09%",
+      "isNew": true,
+      "colors": ["bg-[#e3c7b3]", "bg-black"],
+      "sizes": ["M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7752.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7752.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7758.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7759.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7761.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7755.jpg"
+      ],
+      "description": "Short sleeve black t-shirt."
+    },
+    {
+      "id": "style-6",
+      "brand": "TEN11",
+      "name": "ខោសាច់ក្រណាត់ជើងខ្លី",
+      "price": "$3.59",
+      "originalPrice": "$16.59",
+      "discount": "-78.36%",
+      "isNew": false,
+      "colors": ["bg-[#8b7355]", "bg-black"],
+      "sizes": ["S", "M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7752.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7752.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7758.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7759.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7761.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021787/STU_7755.jpg"
+      ],
+      "description": "Stylish short pants from TEN11."
+    },
+    {
+      "id": "style-7",
+      "brand": "TEN11",
+      "name": "ខោសាច់ក្រណាត់ជើងវែង",
+      "price": "$9.95",
+      "originalPrice": "$20.95",
+      "discount": "-52.51%",
+      "isNew": false,
+      "colors": ["bg-black", "bg-gray-700"],
+      "sizes": ["S", "M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-05/2112602847/PTAK0095.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-05/2112602847/PTAK0095.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-05/2112602847/PTAK0098.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-05/2112602847/PTAK0103.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-05/2112602847/PTAK0102.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-05/2112602847/PTAK0099.jpg"
+      ],
+      "description": "Stylish long pants from TEN11."
+    },
+    {
+      "id": "style-8",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "ខោជើងខ្លីចង្កេះយឺត",
+      "price": "$8.76",
+      "originalPrice": "$10.95",
+      "discount": "-20%",
+      "isNew": false,
+      "colors": ["bg-[#e3c7b3]", "bg-[#1e3a8a]", "bg-gray-500", "bg-black"],
+      "sizes": ["S", "M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/11226061998/STU_7445.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/11226061998/STU_7445.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/11226061998/STU_7437.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/11226061998/STU_7436.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/11226061998/STU_7435.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/11226061998/STU_7439.jpg"
+      ],
+      "description": "Comfortable elastic-waist shorts."
+    },
+    {
+      "id": "style-9",
+      "brand": "TEN11",
+      "name": "អាវយឺតដៃខ្លីដៃវែងមួយជាប់គ្នា",
+      "price": "$9.95",
+      "originalPrice": "$19.95",
+      "discount": "-50.13%",
+      "isNew": true,
+      "colors": ["bg-gray-700", "bg-black"],
+      "sizes": ["S", "M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021719/PTAK3318.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021719/PTAK3318.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021719/PTAK3313.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021719/PTAK3311.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021719/PTAK3310.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-07-II/21226021719/PTAK3313.jpg"
+      ],
+      "description": "Layered look t-shirt from TEN11."
+    },
+    {
+      "id": "style-10",
+      "brand": "ZANDO ESSENTIAL",
+      "name": "អាវយឺតបុរសដៃវែង",
+      "price": "$9.95",
+      "originalPrice": "$12.59",
+      "discount": "-20.97%",
+      "isNew": false,
+      "colors": ["bg-white border border-gray-300", "bg-gray-400", "bg-black", "bg-[#1e3a8a]", "bg-[#6b4423]"],
+      "sizes": ["S", "M", "L", "XL"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226072046/STU_2011.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226072046/STU_2011.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226072046/STU_2006.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226072046/STU_2004.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226072046/STU_2003.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/11226072046/STU_2009.jpg"
+      ],
+      "description": "Classic long sleeve t-shirt from ZANDO ESSENTIAL."
+    }
+  ],
+  "collection": [
+    {
+      "id": "Collection-1",
+      "brand": "TEN11",
+      "name": "អាវយឺតដៃខ្លីបាក់លេខលើដើមទ្រូង",
+      "price": "$14.59",
+      "originalPrice": null,
+      "discount": null,
+      "isNew": true,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/A7R03521.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/A7R03521.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/A7R03511.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/STU_8292.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/STU_8300.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/STU_8284.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072026/A7R03511.jpg"
+      ],
+      "colors": ["bg-black border border-gray-300", "bg-white border border-gray-300"],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-2",
+      "brand": "TEN11",
+      "name": "អាវក្រៅធ្វើពីកប្បាសម្នាងកែវ",
+      "price": "$32.95",
+      "originalPrice": null,
+      "discount": null,
+      "isNew": false,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071973/A7R03428.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071973/A7R03420.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071973/STU_8228.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071973/STU_8235.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071973/STU_8223.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071973/STU_8220.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-3",
+      "brand": "TEN11",
+      "name": "អាវយឺតដៃវែងដុបពណ៌ស",
+      "price": "$20.59",
+      "originalPrice": null,
+      "discount": null,
+      "isNew": true,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072020/A7R03153.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072020/A7R03153.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072020/A7R03212.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072020/A7R03156.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072020/STU_8277.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-4",
+      "brand": "TEN11",
+      "name": "ប្រអប់អាវីៗកំពុងគូគំនូរថ្មី ខ្នាត T...",
+      "price": "$12.99",
+      "originalPrice": "$22.59",
+      "discount": "-42.5%",
+      "isNew": true,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226111013/A7R06304.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226111013/A7R06304.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226111013/A7R06323.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226111013/A7R06318.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226111013/A7R06322.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226111013/A7R06337.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226111013/A7R06336.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-5",
+      "brand": "TEN11",
+      "name": "ខោខូវប៊យវែងក្រអូមធំ",
+      "price": "$28.95",
+      "originalPrice": null,
+      "discount": null,
+      "isNew": false,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071972/STU_3341.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071972/STU_3341.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071972/STU_3350.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071972/STU_3353.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071972/STU_3354.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071972/STU_3352.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-6",
+      "brand": "TEN11",
+      "name": "កម្រាលជើងរូបឆ្កែ",
+      "price": "$3.75",
+      "originalPrice": null,
+      "discount": null,
+      "isNew": true,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226081137/bd3401d4-9ddf-48eb-b7c3-92f91722da6b.png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226081137/bd3401d4-9ddf-48eb-b7c3-92f91722da6b.png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/25226081137/A7R06374.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-7",
+      "brand": "TEN11",
+      "name": "ខោកីឡាជើងធំចងខ្សែចង្កេះ",
+      "price": "$22.59",
+      "originalPrice": null,
+      "discount": null,
+      "isNew": false,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072017/STU_3257.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072017/STU_3257.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072017/STU_3268.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072017/STU_3269.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072017/STU_3270.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072017/STU_3271.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072017/STU_3264.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-8",
+      "brand": "TEN11",
+      "name": "អាវយឺតដៃខ្លី",
+      "price": "$14.07",
+      "originalPrice": "$17.59",
+      "discount": "-20%",
+      "isNew": true,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071974/STU_8468.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071974/STU_8468.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071974/STU_8465.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071974/STU_8457.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226071974/STU_8456.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-9",
+      "brand": "TEN11",
+      "name": "អាវយឺតដៃខ្លីបោះពុម្ពរូបពណ៌បៃតង",
+      "price": "$15.16",
+      "originalPrice": "$18.95",
+      "discount": "-20%",
+      "isNew": false,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/A7R03567.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/A7R03567.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/A7R03584.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/A7R03571.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/STU_8366.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/STU_8373.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/STU_8353.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226061908/STU_8352.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    },
+    {
+      "id": "Collection-10",
+      "brand": "TEN11",
+      "name": "អាវរងាមានមួកហ្ស៊ីបដាំត្បូង",
+      "price": "$22.07",
+      "originalPrice": "$27.59",
+      "discount": "-20%",
+      "isNew": true,
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072065/STU_3288.jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072065/STU_3288.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072065/STU_3279.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072065/STU_3275.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072065/STU_3274.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072065/STU_3273.jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072065/STU_3282.jpg"
+      ],
+      "colors": [],
+      "sizes": ["S", "M", "L", "XL"],
+      "description": "TEN11 Collection product."
+    }
+  ],
+  "newBrand": [
+    {
+      "id": "1",
+      "brand": "Palladium",
+      "name": "ស្បែកជើងស្លុីប៉ូត DuneLite Pyla",
+      "price": "$43",
+      "originalPrice": "$86",
+      "discount": "-50%",
+      "sizes": ["36", "37.5", "39", "40"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608010/74454-252-M%20(6).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608010/74454-252-M%20(6).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608010/74454-252-M%20(2).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608010/74454-252-M%20(3).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608010/74454-252-M%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608010/74454-252-M%20(5).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608010/74454-252-M%20(1).png"
+      ],
+      "colors": []
+    },
+    {
+      "id": "2",
+      "brand": "Palladium",
+      "name": "ស្បែកជើងស្លុីប៉ូត Palladium DuneLite",
+      "price": "$49.7",
+      "originalPrice": "$71",
+      "discount": "-30%",
+      "sizes": ["36", "37.5", "39", "40"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608006/74453-096-M%20(6).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608006/74453-096-M%20(6).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608006/74453-096-M%20(2).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608006/74453-096-M%20(3).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608006/74453-096-M%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608006/74453-096-M%20(5).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-09/14142608006/74453-096-M%20(1).png"
+      ],
+      "colors": []
+    },
+    {
+      "id": "3",
+      "brand": "MIZUNO",
+      "name": "ស្បែកជើងរត់ Wave Rider 10",
+      "price": "$124.1",
+      "originalPrice": "$146",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(4).jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(4).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(5).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(7).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(3).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(6).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(9).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14112607003/mizuno%20(8).jpg"
+      ],
+      "colors": []
+    },
+    {
+      "id": "4",
+      "brand": "NIKE",
+      "name": "ស្បែកជើង Nike Zoom Vomero 5",
+      "price": "$165.75",
+      "originalPrice": "$195",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(5).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(5).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(1).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(9).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(6).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(7).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(8).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607007/FJ4151-003%20(2).png"
+      ],
+      "colors": []
+    },
+    {
+      "id": "5",
+      "brand": "NIKE",
+      "name": "ស្បែកជើងរត់ Nike Vomero 18 Max",
+      "price": "$139.4",
+      "originalPrice": "$164",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(5).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(5).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(1).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(7).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(2).png"
+      ],
+      "colors": []
+    },
+    {
+      "id": "6",
+      "brand": "NIKE",
+      "name": "អាវយឺត Nike Jordan Jumpman SS HBR",
+      "price": "$24.65",
+      "originalPrice": "$29",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(5).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(5).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(1).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(7).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14192607023/HM6803-802%20(2).png"
+      ],
+      "colors": []
+    },
+    {
+      "id": "7",
+      "brand": "NIKE",
+      "name": "អាវយឺតរាយកូនហ្គោល Dri-FIT",
+      "price": "$39.95",
+      "originalPrice": "$47",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607010/TEE%202%20(2).jpg",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607010/TEE%202%20(2).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607010/TEE%202%20(1).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607010/TEE%202%20(3).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607010/TEE%202%20(4).jpg"
+      ],
+      "colors": []
+    },
+    {
+      "id": "8",
+      "brand": "NIKE",
+      "name": "ខោខ្លី Nike Windrunner",
+      "price": "$51",
+      "originalPrice": "$60",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(8).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(8).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(6).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(2).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(1).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(3).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14152607006/Dri-FIT-Golf%20T-Shirt%20(5).png"
+      ],
+      "colors": []
+    },
+    {
+      "id": "9",
+      "brand": "NIKE",
+      "name": "កាបូបស្ពាយ Nike Utility Power 2.0",
+      "price": "$68",
+      "originalPrice": "$80",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(1).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(1).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(5).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(2).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(3).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(1)%20-%20Copy.png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/141122607003/IF3399-010%20(1)%20-%20Copy.png"
+      ],
+      "colors": []
+    },
+    {
+      "id": "10",
+      "brand": "NIKE",
+      "name": "អាវរងាមានមួក Nike Sportswear Club",
+      "price": "$46.75",
+      "originalPrice": "$55",
+      "discount": "-15%",
+      "sizes": ["40", "41", "42", "43", "44"],
+      "cardImage": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(10).png",
+      "images": [
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(10).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(2).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(3).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(4).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(5).png",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(6).jpg",
+        "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-08/14132607001/FN4208-010%20(7).jpg"
+      ],
+      "colors": []
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "title": "វ៉ែនតា",
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=600&auto=format&fit=crop",
+      "alt": "Sunglasses"
+    },
+    {
+      "id": 2,
+      "title": "មួក",
+      "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?q=80&w=600&auto=format&fit=crop",
+      "alt": "Hats"
+    },
+    {
+      "id": 3,
+      "title": "សម្រាស់",
+      "image": "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600&auto=format&fit=crop",
+      "alt": "Skincare"
+    },
+    {
+      "id": 4,
+      "title": "កាបូប",
+      "image": "https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=600&auto=format&fit=crop",
+      "alt": "Bags"
+    },
+    {
+      "id": 5,
+      "title": "ស្បែកជើង",
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop",
+      "alt": "Shoes"
+    }
+  ],
+  "collections": [
+    {
+      "id": 1,
+      "brand": "TEN11",
+      "subtitle": "\"7TH YEAR\"",
+      "image": "https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=800&auto=format&fit=crop",
+      "alt": "TEN11 Collection"
+    },
+    {
+      "id": 2,
+      "brand": "GATONI",
+      "subtitle": "\"THROUGH THE MIST | SS26\"",
+      "image": "https://images.unsplash.com/photo-1480455624313-e29b44bbfde1?q=80&w=800&auto=format&fit=crop",
+      "alt": "GATONI Collection"
+    },
+    {
+      "id": 3,
+      "brand": "361°",
+      "subtitle": "HIKING, RUNNING & SPORTS-GO BEYOND WITH 361°.",
+      "image": "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?q=80&w=800&auto=format&fit=crop",
+      "alt": "361 Degrees Collection"
+    }
+  ],
+  "partners": [
+    {
+      "name": "Zando",
+      "src": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/banner/2026/ZANDO%20New%20Version/New%20asset%20for%20updated%20size/brand%20icons'/newZando_Web%20(32).png",
+      "alt": "ZANDO."
+    },
+    {
+      "name": "Ten Eleven",
+      "src": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/banner/2026/ZANDO%20New%20Version/New%20asset%20for%20updated%20size/brand%20icons'/newTen11_Web%20(31).png",
+      "alt": "TEN ELEVEN"
+    },
+    {
+      "name": "Gatoni",
+      "src": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/banner/2026/ZANDO%20New%20Version/New%20asset%20for%20updated%20size/brand%20icons'/new%20Gatoni_Web%20(29).png",
+      "alt": "GATONI"
+    },
+    {
+      "name": "Tag Space",
+      "src": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/banner/2026/ZANDO%20New%20Version/New%20asset%20for%20updated%20size/brand%20icons'/newTagSpace_Web%20(27).png",
+      "alt": "TAG SPACE"
+    },
+    {
+      "name": "361 Degrees",
+      "src": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/banner/2026/ZANDO%20New%20Version/New%20asset%20for%20updated%20size/brand%20icons'/new361_Web%20(29).png",
+      "alt": "361°"
+    },
+    {
+      "name": "Routine",
+      "src": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/banner/2026/ZANDO%20New%20Version/New%20asset%20for%20updated%20size/brand%20icons'/newRoutine_Web%20(31).png",
+      "alt": "ROUTINE"
+    }
+  ]
+}
