@@ -118,6 +118,11 @@ const CheckoutPage = ({ onGuest, onLoggedIn }) => {
     onLoggedIn?.({ phone: regPhone, firstName, lastName });
   };
 
+  const openTerms = () => {
+    // TODO: navigate to /terms or open a Terms modal
+    navigate('/terms');
+  };
+
   return (
     <div className="min-h-screen bg-white font-khmer">
       {/* logo */}
@@ -300,20 +305,28 @@ const CheckoutPage = ({ onGuest, onLoggedIn }) => {
                   </div>
                 </div>
 
-                <label className="flex items-center gap-3 text-sm text-gray-600 cursor-pointer">
+                {/* Terms checkbox: text in a <label>, link as a sibling <button> */}
+                <div className="flex items-start gap-3 text-sm text-gray-600">
                   <input
                     type="checkbox"
+                    id="agree-terms"
                     checked={agree}
                     onChange={(e) => setAgree(e.target.checked)}
-                    className="w-5 h-5 accent-black"
+                    className="mt-0.5 w-5 h-5 accent-black cursor-pointer"
                   />
-                  <span>
-                    I have read and agree to the{' '}
-                    <a href="#" onClick={(e) => e.preventDefault()} className="text-blue-700 underline">
+                  <div>
+                    <label htmlFor="agree-terms" className="cursor-pointer">
+                      I have read and agree to the{' '}
+                    </label>
+                    <button
+                      type="button"
+                      onClick={openTerms}
+                      className="text-blue-700 underline hover:text-blue-900"
+                    >
                       Terms and Conditions
-                    </a>
-                  </span>
-                </label>
+                    </button>
+                  </div>
+                </div>
 
                 <button
                   type="submit"

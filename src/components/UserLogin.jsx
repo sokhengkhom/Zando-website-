@@ -1,28 +1,34 @@
 import React, { useState } from 'react';
 
 // This MUST receive onContinue from App.js
-const UserLogin = ({ onContinue }) => { 
+const UserLogin = ({ onContinue }) => {
   const [isChecked, setIsChecked] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault(); // Prevents the page from refreshing
-    
+
     if (!isChecked) {
       alert("Please check the box to agree to the Terms and Conditions.");
       return;
     }
 
     // If the box is checked, this triggers App.js to show the Homepage!
-    onContinue(); 
+    onContinue();
+  };
+
+  const openTerms = () => {
+    // TODO: open a Terms modal, or navigate to /terms once that route exists.
+    // e.g. window.open('/terms', '_blank', 'noopener,noreferrer');
+    console.log('Terms and Conditions clicked');
   };
 
   return (
     <div className="flex flex-col lg:flex-row min-h-screen w-full bg-white font-sans">
-      
+
       {/* LEFT SIDE: Image */}
       <div className="hidden lg:block lg:w-1/2 relative bg-black">
         <img
-          src="https://zandoshops.com/images/collections/grand-prix-collection.jpg" 
+          src="https://zandoshops.com/images/collections/grand-prix-collection.jpg"
           alt="Fashion models"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -31,14 +37,14 @@ const UserLogin = ({ onContinue }) => {
       {/* RIGHT SIDE: Form */}
       <div className="w-full lg:w-1/2 flex items-center justify-center p-6 md:p-12">
         <div className="w-full max-w-md">
-          
+
           <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
             Country and Language
           </h1>
 
           {/* The form MUST use onSubmit={handleSubmit} */}
           <form className="space-y-6" onSubmit={handleSubmit}>
-            
+
             {/* Country Select */}
             <div>
               <label htmlFor="country" className="block text-sm text-gray-500 mb-2">
@@ -90,7 +96,9 @@ const UserLogin = ({ onContinue }) => {
               </div>
             </div>
 
-            {/* Checkbox - MUST BE CHECKED */}
+            {/* Checkbox - MUST BE CHECKED.
+                Text is a <label htmlFor>, the link is a sibling <button>,
+                so clicking the button does NOT toggle the checkbox. */}
             <div className="flex items-start gap-3 pt-2">
               <input
                 type="checkbox"
@@ -99,20 +107,26 @@ const UserLogin = ({ onContinue }) => {
                 onChange={(e) => setIsChecked(e.target.checked)}
                 className="mt-1 w-4 h-4 border-gray-300 rounded text-black focus:ring-black cursor-pointer"
               />
-              <label htmlFor="terms" className="text-sm text-gray-700 cursor-pointer">
-                I have read and agree to the{' '}
-                <a href="#" className="text-blue-600 hover:underline">
+              <div className="text-sm text-gray-700">
+                <label htmlFor="terms" className="cursor-pointer">
+                  I have read and agree to the{' '}
+                </label>
+                <button
+                  type="button"
+                  onClick={openTerms}
+                  className="text-blue-600 hover:underline"
+                >
                   Terms and Conditions
-                </a>
-              </label>
+                </button>
+              </div>
             </div>
 
             {/* Submit Button */}
             <button
               type="submit"
               className={`w-full font-bold py-3.5 px-4 mt-4 transition-colors focus:outline-none ${
-                isChecked 
-                  ? 'bg-[#1a1c23] text-white hover:bg-black cursor-pointer' 
+                isChecked
+                  ? 'bg-[#1a1c23] text-white hover:bg-black cursor-pointer'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed'
               }`}
             >
