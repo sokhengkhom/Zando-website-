@@ -24,6 +24,15 @@ import CheckoutPage from './components/CheckoutPage';
 
 const HOME_SCROLL_KEY = 'homeScrollPosition';
 
+// each card opens a detail page under its own route
+const SOURCE_ROUTE = {
+  PopularProduct: 'product',
+  product: 'product',
+  styleEveryday: 'styleEveryday',
+  collection: 'collection',
+  newBrand: 'newBrand',
+};
+
 const HomePage = ({ handleProductClick, jsonData }) => {
   useLayoutEffect(() => {
     const savedScrollY = sessionStorage.getItem(HOME_SCROLL_KEY);
@@ -61,7 +70,7 @@ const HomePage = ({ handleProductClick, jsonData }) => {
       <CategoryProduct />
       <PopularProduct
         products={popularProducts}
-        onProductClick={handleProductClick}
+        onProductClick={(p) => handleProductClick(p, 'product')}
       />
       <StyleEveryday
         data={jsonData?.styleEveryday}
@@ -91,7 +100,8 @@ const AppContent = ({ jsonData }) => {
 
     sessionStorage.setItem(HOME_SCROLL_KEY, String(window.scrollY));
 
-    navigate(`/product/${productId}`, {
+    const base = SOURCE_ROUTE[source] || 'product';
+    navigate(`/${base}/${productId}`, {
       state: { product, source: source || 'product' },
     });
 
@@ -108,6 +118,10 @@ const AppContent = ({ jsonData }) => {
 
   const newBrandProducts = Array.isArray(jsonData?.newBrand)
     ? jsonData.newBrand
+    : [];
+
+  const collectionProducts = Array.isArray(jsonData?.collection)
+    ? jsonData.collection
     : [];
 
   return (
@@ -144,6 +158,19 @@ const AppContent = ({ jsonData }) => {
               <div className="w-full pt-[160px] lg:pt-[150px]">
                 <PopularProduct
                   products={newBrandProducts}
+                  onProductClick={handleProductClick}
+                  onBack={handleBackToHome}
+                />
+              </div>
+            }
+          />
+
+          <Route
+            path="/collection/:id"
+            element={
+              <div className="w-full pt-[160px] lg:pt-[150px]">
+                <PopularProduct
+                  products={collectionProducts}
                   onProductClick={handleProductClick}
                   onBack={handleBackToHome}
                 />
