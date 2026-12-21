@@ -1,7 +1,7 @@
-import CartDrawer from './CartDrawer';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Search, User, Bell, ShoppingBag, ChevronDown, X } from 'lucide-react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { Search, User, Bell, ShoppingBag, ChevronDown, X, Sun, Heart } from 'lucide-react';
+import CartDrawer from './CartDrawer';
 
 /* ------------------------------------------------------------------ */
 /*  Dropdown menu data (image + text).                                 */
@@ -140,8 +140,11 @@ const MenuItem = ({ item, type, red, truncate, onClick }) => (
 const SECTION_ROUTE = {
   PopularProduct: 'product',
   styleEveryday: 'styleEveryday',
+  collection: 'collection',
   newBrand: 'newBrand',
 };
+
+const SEARCH_RETURN_KEY = 'zando_search_return';
 
 const buildIndex = (data) => {
   if (!data) return [];
@@ -170,7 +173,11 @@ const buildIndex = (data) => {
         price: p.price,
         originalPrice: p.originalPrice,
         discount: p.discount,
-        image: p.cardImage || p.images?.[0] || p.image,
+        isNew: p.isNew,
+        colors: p.colors || [],
+        images: p.images || [],
+        image: p.images?.[0] || p.cardImage || p.image,
+        product: p,
         haystack,
       });
     });
@@ -196,21 +203,44 @@ const Highlight = ({ text = '', terms }) => {
   );
 };
 
+const SWATCH = {
+  black: '#000', white: '#fff', beige: '#e3c7b3', navy: '#000080',
+  blue: '#1e3a8a', gray: '#6b7280', grey: '#6b7280', brown: '#6b4423',
+  khaki: '#8b7355', green: '#166534', red: '#dc2626',
+};
+const Swatch = ({ color }) =>
+  String(color).includes('bg-') ? (
+    <div className={`w-3.5 h-3.5 ${color}`} />
+  ) : (
+    <div
+      title={color}
+      className="w-3.5 h-3.5 border border-gray-300"
+      style={{ backgroundColor: SWATCH[String(color).toLowerCase()] || '#9ca3af' }}
+    />
+  );
+
 /* ------------------------------------------------------------------ */
 /*  Header                                                             */
 /* ------------------------------------------------------------------ */
 const Header = ({ onNavigateHome, data }) => {
   const navigate = useNavigate();
+  const location = useLocation();
+
   const [hideSubNav, setHideSubNav] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [activeMenu, setActiveMenu] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [pickedKey, setPickedKey] = useState(null);
   const [fetched, setFetched] = useState(null);
   const [cartCount, setCartCount] = useState(0);
   const [cartOpen, setCartOpen] = useState(false);
   const [justAdded, setJustAdded] = useState(false);
 
+  const headerRef = useRef(null);
+  const searchInputRef = useRef(null);
+  const lastScrollRef = useRef(0);
+
+  /* ----- open cart drawer automatically when an item is added ----- */
   useEffect(() => {
     const onAdded = () => {
       setJustAdded(true);
@@ -220,20 +250,7 @@ const Header = ({ onNavigateHome, data }) => {
     return () => window.removeEventListener('cart-item-added', onAdded);
   }, []);
 
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setCartOpen(false);
-        setJustAdded(false);
-      }
-    };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, []);
-
-  const headerRef = useRef(null);
-  const searchInputRef = useRef(null);
-
+  /* ----- live cart badge ----- */
   useEffect(() => {
     const updateCart = () => {
       try {
@@ -253,6 +270,7 @@ const Header = ({ onNavigateHome, data }) => {
     };
   }, []);
 
+  /* ----- data ----- */
   useEffect(() => {
     if (data) return;
     fetch('/Products.json')
@@ -263,21 +281,24 @@ const Header = ({ onNavigateHome, data }) => {
 
   const index = useMemo(() => buildIndex(data || fetched), [data, fetched]);
 
+  /* ----- hide sub nav on scroll ----- */
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
-      if (y > lastScrollY && y > 100) {
+      const last = lastScrollRef.current;
+      if (y > last && y > 100) {
         setHideSubNav(true);
         setActiveMenu(null);
-      } else if (y < lastScrollY) {
+      } else if (y < last) {
         setHideSubNav(false);
       }
-      setLastScrollY(y);
+      lastScrollRef.current = y;
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
+  /* ----- close dropdown on outside click / Escape ----- */
   useEffect(() => {
     const onDown = (e) => {
       if (headerRef.current && !headerRef.current.contains(e.target)) setActiveMenu(null);
@@ -286,6 +307,8 @@ const Header = ({ onNavigateHome, data }) => {
       if (e.key === 'Escape') {
         setActiveMenu(null);
         setSearchOpen(false);
+        setCartOpen(false);
+        setJustAdded(false);
       }
     };
     document.addEventListener('mousedown', onDown);
@@ -296,6 +319,7 @@ const Header = ({ onNavigateHome, data }) => {
     };
   }, []);
 
+  /* ----- lock page scroll + focus input while search is open ----- */
   useEffect(() => {
     if (!searchOpen) return;
     const prev = document.body.style.overflow;
@@ -307,6 +331,23 @@ const Header = ({ onNavigateHome, data }) => {
     };
   }, [searchOpen]);
 
+  /* ----- coming back: reopen search with the same keyword + card ----- */
+  useEffect(() => {
+    const raw = sessionStorage.getItem(SEARCH_RETURN_KEY);
+    if (!raw) return;
+    try {
+      const saved = JSON.parse(raw);
+      if (saved.key === location.key) {
+        sessionStorage.removeItem(SEARCH_RETURN_KEY);
+        setQuery(saved.query);
+        setPickedKey(saved.pickedKey || null);
+        setSearchOpen(true);
+      }
+    } catch {
+      sessionStorage.removeItem(SEARCH_RETURN_KEY);
+    }
+  }, [location.key]);
+
   const openSearch = () => {
     setActiveMenu(null);
     setSearchOpen(true);
@@ -315,15 +356,23 @@ const Header = ({ onNavigateHome, data }) => {
   const closeSearch = () => {
     setSearchOpen(false);
     setQuery('');
+    setPickedKey(null);
+  };
+
+  const updateQuery = (v) => {
+    setQuery(v);
+    setPickedKey(null);
   };
 
   const handleLogoClick = (e) => {
     e.preventDefault();
+    sessionStorage.removeItem(SEARCH_RETURN_KEY);
     closeSearch();
     if (typeof onNavigateHome === 'function') onNavigateHome();
     else navigate('/');
   };
 
+  /* ----- search results ----- */
   const terms = useMemo(
     () => query.trim().toLowerCase().split(/\s+/).filter(Boolean),
     [query]
@@ -331,16 +380,23 @@ const Header = ({ onNavigateHome, data }) => {
 
   const results = useMemo(() => {
     if (!terms.length) return [];
+    if (pickedKey) return index.filter((i) => i.key === pickedKey);
+
+    const q = query.trim().toLowerCase();
+    const exact = index.filter((i) => (i.name || '').toLowerCase() === q);
+    if (exact.length) return exact;
+
     return index.filter((item) => terms.every((t) => item.haystack.includes(t)));
-  }, [terms, index]);
+  }, [terms, index, pickedKey, query]);
 
   const suggestions = useMemo(() => {
     const seen = new Set();
     const list = [];
     results.forEach((r) => {
-      if (r.name && !seen.has(r.name)) {
-        seen.add(r.name);
-        list.push(r.name);
+      const k = `${r.name}|${r.price}`;
+      if (r.name && !seen.has(k)) {
+        seen.add(k);
+        list.push(r);
       }
     });
     return list.slice(0, 8);
@@ -353,9 +409,15 @@ const Header = ({ onNavigateHome, data }) => {
 
   const handleResultClick = (item) => {
     const base = SECTION_ROUTE[item.section];
-    closeSearch();
     if (!base) return;
-    navigate(`/${base}/${item.id}`, { state: { product: item, source: item.section } });
+    sessionStorage.setItem(
+      SEARCH_RETURN_KEY,
+      JSON.stringify({ query, pickedKey, key: location.key })
+    );
+    setSearchOpen(false);
+    navigate(`/${base}/${item.id}`, {
+      state: { product: item.product, source: item.section },
+    });
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   };
 
@@ -550,7 +612,7 @@ const Header = ({ onNavigateHome, data }) => {
               ref={searchInputRef}
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => updateQuery(e.target.value)}
               placeholder="ស្វែងរកផលិតផល ម៉ាក ឬពណ៌..."
               className="flex-1 min-w-0 text-lg md:text-2xl text-black placeholder-gray-400 bg-transparent focus:outline-none"
             />
@@ -558,7 +620,7 @@ const Header = ({ onNavigateHome, data }) => {
               <button
                 type="button"
                 onClick={() => {
-                  setQuery('');
+                  updateQuery('');
                   searchInputRef.current?.focus();
                 }}
                 className="text-sm text-gray-500 hover:text-black underline whitespace-nowrap"
@@ -587,7 +649,7 @@ const Header = ({ onNavigateHome, data }) => {
                     <button
                       key={brand}
                       type="button"
-                      onClick={() => setQuery(brand)}
+                      onClick={() => updateQuery(brand)}
                       className="px-4 py-2 border border-gray-300 text-sm text-black hover:border-black hover:bg-black hover:text-white transition-colors"
                     >
                       {brand}
@@ -610,13 +672,16 @@ const Header = ({ onNavigateHome, data }) => {
                   <p className="text-sm font-bold text-black mb-3">ការស្នើសុំ</p>
                   <ul className="space-y-1">
                     {suggestions.map((s) => (
-                      <li key={s}>
+                      <li key={s.key}>
                         <button
                           type="button"
-                          onClick={() => setQuery(s)}
+                          onClick={() => {
+                            setQuery(s.name);
+                            setPickedKey(s.key);
+                          }}
                           className="w-full text-left py-1.5 text-[15px] text-gray-800 hover:underline"
                         >
-                          <Highlight text={s} terms={terms} />
+                          <Highlight text={s.name} terms={terms} />
                         </button>
                       </li>
                     ))}
@@ -628,42 +693,81 @@ const Header = ({ onNavigateHome, data }) => {
                     រកឃើញ <span className="font-bold text-black">{results.length}</span> ផលិតផល
                   </p>
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
-                    {results.map((item) => (
-                      <button
-                        key={item.key}
-                        type="button"
-                        onClick={() => handleResultClick(item)}
-                        className="group text-left flex flex-col"
-                      >
-                        <div className="relative w-full aspect-[3/4] overflow-hidden bg-gray-50 mb-2">
-                          <img
-                            src={item.image}
-                            alt={item.name}
-                            loading="lazy"
-                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                          />
-                          {item.discount && (
-                            <div className="absolute bottom-0 left-0 bg-red-600 text-white text-[11px] font-bold px-2 py-0.5">
-                              {item.discount}
-                            </div>
-                          )}
-                        </div>
-                        <span className="text-xs text-gray-600 mb-0.5">
-                          <Highlight text={item.brand} terms={terms} />
-                        </span>
-                        <span className="text-sm text-black leading-tight line-clamp-2 mb-1">
-                          <Highlight text={item.name} terms={terms} />
-                        </span>
-                        <span className="flex items-center gap-2">
-                          <span className={`text-sm font-bold ${item.discount ? 'text-red-600' : 'text-black'}`}>
-                            {item.price}
+                    {results.map((item) => {
+                      const second = item.images?.[1];
+                      const hasSecond = second && second !== item.image;
+                      return (
+                        <button
+                          key={item.key}
+                          type="button"
+                          onClick={() => handleResultClick(item)}
+                          className="group/card text-left flex flex-col"
+                        >
+                          <div className="relative w-full aspect-[3/4] overflow-hidden bg-gray-50 mb-3">
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              loading="lazy"
+                              className={`absolute inset-0 w-full h-full object-cover object-top transition-all duration-700 ease-out ${
+                                hasSecond
+                                  ? 'opacity-100 group-hover/card:opacity-0 group-hover/card:scale-110'
+                                  : 'group-hover/card:scale-105'
+                              }`}
+                            />
+                            {hasSecond && (
+                              <img
+                                src={second}
+                                alt={`${item.name} alternate`}
+                                loading="lazy"
+                                className="absolute inset-0 w-full h-full object-cover object-top opacity-0 transition-all duration-700 ease-out group-hover/card:opacity-100 group-hover/card:scale-110"
+                              />
+                            )}
+                            {item.isNew && (
+                              <div className="absolute top-0 left-0 bg-black/90 text-white text-[11px] font-bold px-2 py-1 flex items-center gap-1 z-10">
+                                <Sun className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+                                New In
+                              </div>
+                            )}
+                            {item.discount && (
+                              <div className="absolute bottom-0 left-0 bg-[#e31e24] text-white text-[11px] md:text-xs font-bold px-2 py-0.5 z-10">
+                                {item.discount}
+                              </div>
+                            )}
+                            <span className="absolute bottom-2 right-2 z-10 p-1">
+                              <Heart className="w-5 h-5 text-black stroke-[1.5]" />
+                            </span>
+                          </div>
+
+                          <span className="text-xs md:text-sm text-gray-800 font-semibold mb-1 uppercase tracking-wide">
+                            <Highlight text={item.brand} terms={terms} />
                           </span>
-                          {item.originalPrice && (
-                            <span className="text-xs text-gray-400 line-through">{item.originalPrice}</span>
+                          <span className="text-sm text-gray-700 leading-tight mb-2 line-clamp-1">
+                            <Highlight text={item.name} terms={terms} />
+                          </span>
+                          <span className="flex items-center gap-2 mb-2">
+                            <span
+                              className={`text-[15px] font-bold ${
+                                item.discount ? 'text-red-600' : 'text-black'
+                              }`}
+                            >
+                              {item.price}
+                            </span>
+                            {item.originalPrice && (
+                              <span className="text-xs text-gray-400 line-through">
+                                {item.originalPrice}
+                              </span>
+                            )}
+                          </span>
+                          {item.colors.length > 0 && (
+                            <span className="flex flex-wrap gap-1">
+                              {item.colors.map((c, i) => (
+                                <Swatch key={i} color={c} />
+                              ))}
+                            </span>
                           )}
-                        </span>
-                      </button>
-                    ))}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
@@ -672,7 +776,7 @@ const Header = ({ onNavigateHome, data }) => {
         </div>
       </div>
 
-      {/* CartDrawer — FIXED: justAdded passed and reset on close/checkout */}
+      {/* 6. Cart drawer — FIXED: justAdded passed and reset on close/checkout */}
       <CartDrawer
         open={cartOpen}
         onClose={() => {
@@ -682,6 +786,7 @@ const Header = ({ onNavigateHome, data }) => {
         justAdded={justAdded}
         onJustAddedReset={() => setJustAdded(false)}
         onCheckout={() => {
+          sessionStorage.removeItem(SEARCH_RETURN_KEY);
           setCartOpen(false);
           setJustAdded(false);
           navigate('/checkout');
